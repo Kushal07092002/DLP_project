@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: securedata-api
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend "app:create_app()" --bind 0.0.0.0:$PORT --workers 2 --preload
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: EXTENSION_API_KEY
+        generateValue: true
+      - key: SIGNUP_INVITE_CODE
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_NAME
+        value: Security Administrator
+      - key: ADMIN_DEFAULT_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: DATA_RETENTION_DAYS
+        value: "90"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: securedata-db
+          property: connectionString
+
+databases:
+  - name: securedata-db
+    plan: free
+    databaseName: securedata
+    user: securedata_user

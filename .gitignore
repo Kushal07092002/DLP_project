@@ -1,0 +1,32 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+*.ipynb
+.ipynb_checkpoints/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/*.db
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log

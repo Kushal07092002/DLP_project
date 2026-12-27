@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureData DLP</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <div class="brand">
+          <img src="../assets/icons/icon48.png" alt="SecureData" class="logo" />
+          <div>
+            <h1 class="title">SecureData</h1>
+            <p class="subtitle">Browser DLP Monitor</p>
+          </div>
+        </div>
+        <span id="backendStatus" class="status-pill status-unknown">Checking…</span>
+      </header>
+
+      <section class="section toggle-row">
+        <div>
+          <div class="row-label">Protection Status</div>
+          <div id="monitoringHint" class="row-hint">Inspecting supported forms &amp; files</div>
+        </div>
+        <label class="switch" aria-label="Toggle DLP monitoring">
+          <input type="checkbox" id="enabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="metrics">
+        <div class="metric">
+          <span class="metric-label">Scanned</span>
+          <span id="scannedCount" class="metric-value">0</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Warnings</span>
+          <span id="warnedCount" class="metric-value metric-amber">0</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Blocked</span>
+          <span id="blockedCount" class="metric-value metric-red">0</span>
+        </div>
+      </section>
+
+      <a
+        id="openDemoLink"
+        href="http://127.0.0.1:5001/demo"
+        target="_blank"
+        rel="noopener"
+        class="btn-demo"
+      >
+        Open Test Portal
+      </a>
+
+      <details class="config-panel">
+        <summary class="config-summary">Connection Settings</summary>
+        <div class="config-body">
+          <label class="field">
+            <span>Employee ID</span>
+            <input type="text" id="employeeCodeInput" placeholder="EMP-1001" />
+          </label>
+          <label class="field">
+            <span>Backend URL</span>
+            <input type="url" id="backendUrlInput" placeholder="http://127.0.0.1:5001" />
+          </label>
+          <label class="field">
+            <span>Extension API Key</span>
+            <input type="password" id="apiKeyInput" placeholder="Enter extension key" />
+          </label>
+          <button type="button" id="saveConfigBtn" class="btn-save">Save Settings</button>
+          <p id="saveMessage" class="save-msg" aria-live="polite"></p>
+        </div>
+      </details>
+
+      <footer class="footer">
+        <span>Passwords &amp; keystrokes are never collected.</span>
+        <button type="button" id="resetStatsBtn" class="link-btn">Reset counts</button>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

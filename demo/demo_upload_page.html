@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureData DLP — Synthetic Demo Portal</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #fafafa;
+        color: #111827;
+        padding: 32px 16px;
+      }
+      .container { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+      .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 20px; }
+      h1 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+      h2 { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; }
+      p { margin: 0 0 14px; font-size: 13px; color: #6b7280; line-height: 1.5; }
+      label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: #374151; }
+      input[type="text"], input[type="email"], input[type="password"], textarea {
+        width: 100%; padding: 8px 10px; font-family: inherit; font-size: 13px;
+        border: 1px solid #d1d5db; border-radius: 5px; margin-bottom: 12px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .chip {
+        font-size: 11.5px; padding: 5px 10px; border: 1px solid #d1d5db;
+        background: #fafafa; border-radius: 4px; cursor: pointer; color: #111827;
+      }
+      .chip:hover { background: #f3f4f6; }
+      button[type="submit"] {
+        background: #111827; color: #fff; border: 1px solid #111827;
+        padding: 8px 16px; font-size: 13px; font-weight: 500; border-radius: 5px; cursor: pointer;
+      }
+      button[type="submit"]:hover { background: #1f2937; }
+      .result { margin-top: 10px; font-size: 12.5px; color: #15803d; min-height: 16px; }
+      .note { font-size: 11.5px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 10px; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>SecureData DLP — Synthetic Test Portal</h1>
+        <p>
+          Load the <strong>extension/</strong> folder in Chrome Developer Mode, ensure the Flask
+          backend is running on <code>http://127.0.0.1:5001</code>, and use the synthetic forms
+          below to experience ALLOW, WARN, and BLOCK enforcement live.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>1. Supported HTML Form Submission</h2>
+        <p>Quick-fill with synthetic test values (never use real customer data):</p>
+        <div class="chips">
+          <button type="button" class="chip" onclick="fillSample('clean')">Clean text (ALLOW)</button>
+          <button type="button" class="chip" onclick="fillSample('warn')">Phone + Email (WARN)</button>
+          <button type="button" class="chip" onclick="fillSample('aadhaar')">Aadhaar-like + Confidential (BLOCK)</button>
+          <button type="button" class="chip" onclick="fillSample('card')">Card-like + Customer ID (BLOCK)</button>
+        </div>
+
+        <form id="demoForm">
+          <label for="senderEmail">Sender Email (optional)</label>
+          <input id="senderEmail" type="email" name="email" placeholder="user@example.com" />
+
+          <label for="messageBox">Message Content</label>
+          <textarea id="messageBox" rows="4" name="message" placeholder="Enter synthetic test content..."></textarea>
+
+          <label for="fakePass">Account Password (excluded from scanning)</label>
+          <input id="fakePass" type="password" name="password" value="DoNotScanThisPassword!99" />
+
+          <button type="submit">Submit Form</button>
+          <div id="formResult" class="result"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>2. File Upload Inspection (&lt;input type="file"&gt;)</h2>
+        <p>
+          Select generated synthetic files from <code>demo/sample_files/</code> (TXT, CSV, PDF,
+          XLSX, or unsupported <code>.bin</code>).
+        </p>
+        <form id="uploadForm">
+          <label for="fileInput">Choose file to inspect before upload</label>
+          <input id="fileInput" type="file" name="attachment" />
+          <div class="note">
+            Supported: TXT, CSV, PDF, XLSX (max 5 MB). Blocked files are automatically cleared from
+            the file picker.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const samples = {
+        clean: { email: "", msg: "Hi team, please confirm attendance for Friday's design review." },
+        warn: { email: "alex.demo@example.com", msg: "Please call synthetic contact +91 98765 43210 regarding scheduling." },
+        aadhaar: { email: "ops@example.com", msg: "Confidential salary sheet attachment for reference 2345 6789 0123." },
+        card: { email: "", msg: "Customer CUST-90421 test billing card 4532 0151 1283 0366 internal use only." },
+      };
+
+      function fillSample(key) {
+        document.getElementById("senderEmail").value = samples[key].email;
+        document.getElementById("messageBox").value = samples[key].msg;
+        document.getElementById("formResult").textContent = "";
+      }
+
+      document.getElementById("demoForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("formResult").textContent =
+          "Form submission reached the destination page handler (allowed or overridden by policy).";
+      });
+    </script>
+  </body>
+</html>

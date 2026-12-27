@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://secure-browser-miq3.onrender.com/api/:path*"
+    },
+    {
+      "source": "/demo",
+      "destination": "https://secure-browser-miq3.onrender.com/demo"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
